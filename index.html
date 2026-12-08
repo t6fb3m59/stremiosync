@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>StremioSync invite</title>
+<script>
+// hands the invite after # to Stremio; browsers never send the part after # to a server
+const invite = location.hash.slice(1);
+if (/^[A-Za-z0-9._-]{1,600}$/.test(invite)) {
+    location.replace("stremio:///?ss=" + invite);
+    // Stremio (or the browser's "open Stremio?" prompt) takes focus; close the tab when it comes back
+    addEventListener("blur", () => addEventListener("focus", () => close(), { once: true }), { once: true });
+}
+</script>
+</head>
+<body></body>
+</html>
