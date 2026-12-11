@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<title>You're invited to watch together on Stremio</title>
-<meta name="description" content="Join a StremioSync room: play, pause and skips stay in sync for everyone. Needs Stremio Enhanced with the StremioSync plugin.">
+<title>StremioSync: watch parties for Stremio</title>
+<meta name="description" content="Watch parties for Stremio: play, pause and skip together, each with your own add-ons and debrid. A free plugin for Stremio Enhanced.">
+<link rel="canonical" href="https://t6fb3m59.github.io/stremiosync/">
 <meta name="theme-color" content="#7b5bf5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StremioSync">
@@ -46,7 +46,7 @@ a { color: #b6a4ff; }
 <main>
 <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#14112a"/><path d="M11 24H53M11 40H53" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><path d="M11 24H36" stroke="#7b5bf5" stroke-width="7" stroke-linecap="round"/><path d="M22 40H36" stroke="#f6c700" stroke-width="7" stroke-linecap="round"/><path d="M38 12V52" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
 <h1 id="title">Watch Stremio together</h1>
-<p class="sub" id="sub">StremioSync keeps everyone's Stremio in step: play, pause and skip together, each with your own add-ons.</p>
+<p class="sub" id="sub">Watch parties for Stremio: play, pause and skip together, each with your own add-ons and debrid.</p>
 <a class="btn" id="open" href="https://github.com/t6fb3m59/stremiosync-plugin#readme">Get StremioSync</a>
 <section class="card">
 <h2 id="need">New to StremioSync?</h2>
@@ -64,6 +64,7 @@ a { color: #b6a4ff; }
 const invite = location.hash.slice(1);
 if (/^[A-Za-z0-9._-]{1,600}$/.test(invite)) {
     const link = "stremio:///?ss=" + invite;
+    document.title = "You're invited to watch together";
     document.getElementById("title").textContent = "You're invited to watch together";
     document.getElementById("sub").remove();
     const open = document.getElementById("open");
