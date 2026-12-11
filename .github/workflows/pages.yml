@@ -1,0 +1,77 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        name: Did the page change?
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+            || ! git diff --quiet "$BEFORE" HEAD -- index.html og.png; then
+            echo changed=true >> "$GITHUB_OUTPUT"
+          else
+            echo changed=false >> "$GITHUB_OUTPUT"
+          fi
+      - name: Assemble the site
+        env:
+          KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          mkdir _site
+          cp index.html og.png _site/
+          printf '%s' "$KEY" > "_site/$KEY.txt"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping IndexNow
+        env:
+          KEY: ${{ secrets.INDEXNOW_KEY }}
+          SITE: https://t6fb3m59.github.io/stremiosync
+        run: |
+          # wait for the key file to be live; give up after 3 minutes
+          for i in $(seq 1 36); do
+            [ "$(curl -s "$SITE/$KEY.txt")" = "$KEY" ] && break
+            [ "$i" = 36 ] && { echo "Key file isn't live after 3 minutes"; exit 1; }
+            sleep 5
+          done
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"t6fb3m59.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":[\"$SITE/\"]}")
+          echo "IndexNow answered $code"
+          [ "$code" = 200 ] || [ "$code" = 202 ]
