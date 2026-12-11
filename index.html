@@ -25,8 +25,16 @@
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e9e7f5;
     background: radial-gradient(1200px 600px at 50% -10%, #2a2160 0%, #14112a 55%, #0c0a1c 100%); }
-main { width: 100%; max-width: 440px; text-align: center; }
-.mark { width: 64px; height: 64px; margin-bottom: 18px; }
+main { width: 100%; max-width: 440px; padding-top: 72px; text-align: center; }
+.logo { position: relative; width: 64px; height: 64px; margin: 0 auto 18px; }
+.mark { display: block; width: 64px; height: 64px; }
+.splash { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none;
+    font-size: clamp(13px, 10px + 1.2vw, 18px); font-weight: 800; color: var(--splash); text-shadow: 0 2px 0 var(--splash-edge), 0 0 14px var(--splash-glow);
+    transform-origin: 0 100%; }
+.splash span { display: inline-block; animation: splash .4s ease-in-out infinite alternate; }
+@keyframes splash { to { scale: 1.07; } }
+.still .splash span { animation: none; }
+:root { --splash: #ffd84a; --splash-edge: #3d2c00; --splash-glow: rgba(255, 196, 40, .3); }
 h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; color: #fff; }
 .sub { margin: 0 0 24px; color: #a9a3c9; }
 h1 + .btn { margin-top: 18px; }
@@ -40,11 +48,95 @@ ol { margin: 0; padding-left: 20px; color: #c9c5e0; }
 li + li { margin-top: 6px; }
 a { color: #b6a4ff; }
 .foot { margin-top: 22px; font-size: 13px; color: #7d779e; }
+/* themed logos: extra parts hidden unless a theme shows them */
+.mark { overflow: visible; }
+.mark .ribs, .mark .cap, .mark .stem { display: none; }
+.winter .mark .cap { display: inline; filter: drop-shadow(0 1.5px 1px rgba(10, 30, 70, .5)); }
+.winter .mark .tile { fill: #0c1f47; }
+.winter .mark .p1 { stroke: #8fd0ff; }
+.halloween .mark .tile { fill: #ff7a1a; rx: 24px; }
+.halloween .mark .ribs, .halloween .mark .stem { display: inline; }
+.halloween .mark .track { stroke: #3a1200; stroke-opacity: .35; }
+.halloween .mark .p1, .halloween .mark .head { stroke: #2b0d00; }
+.halloween .mark .p2 { stroke: #ffe066; filter: drop-shadow(0 0 3px #ffd000); }
+.april .mark .p1 { stroke: #f6c700; animation: lag1 1.3s steps(1) infinite; }
+.april .mark .p2 { stroke: #7b5bf5; animation: lag2 .9s steps(1) infinite; }
+@keyframes lag1 { 0% { transform: translateX(-11px); } 40% { transform: translateX(-5px); } 70% { transform: translateX(-14px); } }
+@keyframes lag2 { 0% { transform: translateX(13px); } 50% { transform: translateX(7px); } 80% { transform: translateX(15px); } }
+/* winter, Dec 1 to Jan 6 */
+.winter { --splash: #e4f3ff; --splash-edge: #0d3270; --splash-glow: rgba(110, 185, 255, .55); }
+.winter body { color: #e2ecff; background: radial-gradient(1000px 650px at 50% 112%, #1f5aa8 0%, #12336e 42%, #08183d 78%, #050e26 100%); }
+.winter .mark { filter: drop-shadow(0 0 16px rgba(120, 190, 255, .35)); }
+.winter .sub, .winter ol { color: #c3d4f2; }
+.winter a, .winter .card a { color: #9fd4ff; }
+.winter .foot { margin-top: 34px; color: #8aa2c8; }
+.winter .btn { background: linear-gradient(180deg, #e2f3ff, #80c2ff); color: #0a2547; border: 1px solid rgba(255,255,255,.55);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -3px 8px rgba(40,90,170,.3), 0 6px 22px rgba(90,170,255,.45); }
+.winter .btn:hover { background: linear-gradient(180deg, #fff, #e2f3ff); }
+.winter .card { position: relative; border-color: rgba(165,215,255,.38); backdrop-filter: blur(6px);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E"), linear-gradient(160deg, rgba(165,215,255,.18), rgba(165,215,255,.06) 55%, rgba(165,215,255,.13));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 28px rgba(165,215,255,.10), 0 12px 40px rgba(0,8,30,.45); }
+.fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.winter main { position: relative; z-index: 1; padding-top: 110px; }
+.winter .lights { position: fixed; top: 0; left: 0; right: 0; height: 60px; pointer-events: none; z-index: 2; }
+.winter .lights svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.winter .lights i { position: absolute; width: 10px; height: 14px; margin: 3px 0 0 -5px; }
+.winter .lights i::after { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
+    background: radial-gradient(circle at 38% 32%, #fff 0 12%, var(--c) 45%); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--c) 55%, transparent);
+    animation: tw 3s ease-in-out infinite; animation-delay: inherit; }
+.winter .lights i::before { content: ""; position: absolute; top: -5px; left: 2.5px; width: 5px; height: 6px; border-radius: 1px; background: #2c3a55; }
+@keyframes tw { 50% { opacity: .6; box-shadow: 0 0 6px 1px color-mix(in srgb, var(--c) 30%, transparent); } }
+.winter .card::after { content: ""; position: absolute; left: 14px; right: 14px; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); top: 100%; height: 28px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='28'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23eef8ff' stop-opacity='.9'/%3E%3Cstop offset='.55' stop-color='%23a8d6ff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%2380c2ff' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H260V2.5L2.0 2Q3.9 8.9 4.2 14.9Q5.4 8.9 7.3 2L17.1 2Q19.8 2.8 20.3 4.6Q22.1 2.8 24.8 2L33.0 2Q35.6 2.6 36.8 4.4Q37.8 2.6 40.3 2L48.3 2Q51.0 2.5 52.3 4.1Q53.4 2.5 56.2 2L65.9 2Q68.1 3.6 68.9 6.0Q70.0 3.6 72.1 2L81.6 2Q83.1 5.7 84.0 9.4Q84.4 5.7 85.9 2L94.5 2Q97.2 3.1 97.7 5.1Q99.5 3.1 102.2 2L109.2 2Q111.3 3.0 111.8 5.0Q113.1 3.0 115.2 2L123.4 2Q125.8 8.7 126.3 14.5Q127.9 8.7 130.4 2L140.0 2Q142.5 6.2 143.7 10.4Q144.6 6.2 147.1 2L155.7 2Q158.3 4.1 159.7 6.8Q160.5 4.1 163.1 2L170.2 2Q172.4 13.6 173.1 22.6Q174.3 13.6 176.5 2L189.9 2Q191.8 6.9 192.2 11.5Q193.4 6.9 195.3 2L201.8 2Q203.7 11.6 204.3 19.4Q205.4 11.6 207.3 2L212.7 2Q214.7 15.5 216.0 25.8Q216.4 15.5 218.4 2L232.0 2Q233.6 5.8 234.6 9.6Q235.0 5.8 236.6 2L242.4 2Q244.2 7.0 245.5 11.7Q245.8 7.0 247.6 2L0 2.5Z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x 0 0 / 260px 28px; }
+/* halloween, Oct 24 to 31 */
+.halloween { --splash: #ffa040; --splash-edge: #3a1000; --splash-glow: rgba(255, 120, 30, .45); }
+.halloween body { color: #f1e6f0; background: radial-gradient(1000px 560px at 50% 116%, #7a2e10 0%, #3a1636 40%, #170b22 75%, #0b0612 100%); }
+.halloween main { position: relative; z-index: 1; }
+.halloween body::before { content: ""; position: fixed; top: 46px; right: 9vw; width: 118px; height: 118px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 34% 62%, rgba(150,90,30,.22) 0 9%, transparent 10%), radial-gradient(circle at 64% 34%, rgba(150,90,30,.18) 0 7%, transparent 8%),
+        radial-gradient(circle at 58% 70%, rgba(150,90,30,.15) 0 5%, transparent 6%), radial-gradient(circle at 40% 38%, #fff4dc, #ffd98f 58%, #eaa64c);
+    box-shadow: 0 0 50px 14px rgba(255, 180, 90, .22), 0 0 140px 50px rgba(255, 140, 50, .08); }
+.halloween .mark { filter: drop-shadow(0 0 16px rgba(255, 140, 50, .3)); }
+.halloween .sub, .halloween ol { color: #dccbd8; }
+.halloween a, .halloween .card a { color: #ffb878; }
+.halloween .foot { color: #a68fa3; }
+.halloween .btn { background: linear-gradient(180deg, #ffc067, #ff7a1a); color: #2b0d00; border: 1px solid rgba(255, 220, 160, .6);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 8px rgba(150,50,0,.35), 0 6px 22px rgba(255, 120, 30, .4); }
+.halloween .btn:hover { background: linear-gradient(180deg, #ffd08a, #ff9240); }
+.halloween .card { position: relative; border-color: rgba(255, 170, 100, .22); background: rgba(30, 14, 38, .72); backdrop-filter: blur(5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
+.halloween .card::after { content: ""; position: absolute; top: -1px; right: -1px; width: 104px; height: 104px; pointer-events: none; opacity: .45;
+    -webkit-mask: radial-gradient(circle 104px at 100% 0, #000 40%, transparent 100%); mask: radial-gradient(circle 104px at 100% 0, #000 40%, transparent 100%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104' fill='none' stroke='%23e8d6f0' stroke-width='.7'%3E%3Cpath d='M99.3 4.7L-35.2 18.8M99.3 4.7L-27.7 50.9M99.3 4.7L-11.4 82.2M99.3 4.7L12.4 108.3M99.3 4.7L42.2 127.2M99.3 4.7L71.2 136.9M85.4 6.2Q87.6 7.4 86.1 9.5Q88.6 10.3 87.8 12.7Q90.4 12.8 90.3 15.4Q92.8 14.9 93.4 17.4Q95.5 16.1 96.4 18.4M71.5 7.6Q75.8 10.1 73.0 14.3Q77.9 15.8 76.4 20.8Q81.5 21.0 81.3 26.1Q86.4 25.0 87.5 30.1Q91.7 27.5 93.5 32.1M55.5 9.3Q62.4 13.2 58.0 19.7Q65.7 22.2 63.3 29.9Q71.4 30.3 71.0 38.4Q79.0 36.6 80.7 44.6Q87.3 40.6 90.2 47.7M37.6 11.2Q47.3 16.7 41.0 25.9Q52.0 29.3 48.5 40.3Q60.0 40.7 59.4 52.2Q70.7 49.7 73.1 60.9Q82.4 55.3 86.4 65.3M17.7 13.3Q30.6 20.6 22.2 32.7Q36.7 37.3 32.1 51.7Q47.3 52.3 46.6 67.5Q61.4 64.2 64.6 79.0Q76.9 71.6 82.3 84.9'/%3E%3C/svg%3E") no-repeat; }
+.halloween .spider { position: fixed; top: 0; right: calc(9vw + 35px); width: 48px; height: 41px; z-index: 2; pointer-events: none;
+    transform: translateY(98px); animation: dangle 4.5s ease-in-out infinite alternate; }
+.halloween .spider::before { content: ""; position: absolute; left: 23.5px; bottom: 36px; width: 1px; height: 400px; background: rgba(230, 215, 240, .35); }
+.halloween .spider svg { display: block; width: 100%; height: 100%; }
+@keyframes dangle { to { transform: translateY(124px); } }
+@media (max-width: 560px) { .halloween body::before { width: 80px; height: 80px; top: 30px; right: 6vw; } .halloween .spider { right: calc(6vw + 20px); width: 32px; height: 27px; } }
+/* april fools, Apr 1: cursed on purpose */
+.april body { background: #008080; color: #fff; font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive; }
+.april main { display: flex; flex-direction: column-reverse; align-items: center; gap: 22px; padding-bottom: 96px; transform: rotate(-1.2deg); }
+.april main > * { margin: 0; }
+.april h1 { align-self: flex-end; text-align: right; }
+.april .mark { transform: scaleX(-1) rotate(8deg); }
+.april .sub { color: #e0ffff; }
+.april .btn { align-self: flex-start; background: linear-gradient(90deg, #ff2bd6, #2be4ff); color: #fff; text-shadow: 1px 1px 0 #000; border: 2px dashed #ff0;
+    animation: wobble 1.1s ease-in-out infinite alternate; }
+@keyframes wobble { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.april .card { padding: 3px 3px 14px; color: #000; background: #c0c0c0; border-radius: 0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    box-shadow: 1px 1px 0 #000; transform: translateX(6%) rotate(1.8deg); }
+.april .card h2 { margin: 0 0 12px; padding: 4px 8px; color: #fff; font-size: 14px; background: linear-gradient(90deg, #000080, #1084d0); }
+.april ol { color: #000; padding-left: 34px; margin-right: 12px; }
+.april .card a { color: #0000ee; }
+.april .foot { color: #e0ffff; }
+.april .foot a { color: #ff0; }
+.splash .ghost { position: absolute; left: 3px; top: 2px; z-index: -1; color: rgba(40, 255, 255, .6); text-shadow: none; animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .splash span, .lights i::after, .april .mark path, .april .btn, .halloween .spider { animation: none; } }
 </style>
 </head>
 <body>
 <main>
-<svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#14112a"/><path d="M11 24H53M11 40H53" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><path d="M11 24H36" stroke="#7b5bf5" stroke-width="7" stroke-linecap="round"/><path d="M22 40H36" stroke="#f6c700" stroke-width="7" stroke-linecap="round"/><path d="M38 12V52" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div class="logo"><svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect class="tile" width="64" height="64" rx="15" fill="#14112a"/><path class="ribs" d="M21 3C13 20 13 44 21 61M43 3C51 20 51 44 43 61" stroke="#8a3200" stroke-opacity=".45" stroke-width="2.5"/><path class="track" d="M11 24H53M11 40H53" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/><path class="p1" d="M11 24H36" stroke="#7b5bf5" stroke-width="7" stroke-linecap="round"/><path class="p2" d="M22 40H36" stroke="#f6c700" stroke-width="7" stroke-linecap="round"/><path class="head" d="M38 12V52" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path class="cap" d="M0 9C0-1 6-5 16-5H48C58-5 64-1 64 9C63 12 60 12 58 11C57 15 54 15 53 11C49 12 46 12 43 10C42 17 38 17 37 10C33 12 30 11 28 10C27 13 25 13 24 10C20 12 16 12 13 10C12 15 9 15 8 11C5 12 1 12 0 9Z" fill="#f4faff"/><path class="stem" d="M29 2C29-3 32-8 39-9L38-4C35-3 34-1 34 2Z" fill="#4f8a2a"/></svg><span class="splash"><span id="splash"></span></span></div>
 <h1 id="title">Watch Stremio together</h1>
 <p class="sub" id="sub">Watch parties for Stremio: play, pause and skip together, each with your own add-ons and debrid.</p>
 <a class="btn" id="open" href="https://github.com/t6fb3m59/stremiosync-plugin#readme">Get StremioSync</a>
@@ -57,7 +149,7 @@ a { color: #b6a4ff; }
 <li id="again" hidden>Open this invite link again.</li>
 </ol>
 </section>
-<p class="foot"><span id="private" hidden>The invite stays in this link and is never sent anywhere. </span><a href="https://github.com/t6fb3m59/stremiosync-plugin">About StremioSync</a></p>
+<p class="foot"><span id="private" hidden>The invite stays in this link and is never sent anywhere.<br></span><a href="https://github.com/t6fb3m59/stremiosync-plugin">About StremioSync</a></p>
 </main>
 <script>
 // hands the invite after # to Stremio; browsers never send the part after # to a server
@@ -76,6 +168,146 @@ if (/^[A-Za-z0-9._-]{1,600}$/.test(invite)) {
     location.replace(link);
     // Stremio (or the browser's "open Stremio?" prompt) takes focus; close the tab when it comes back
     addEventListener("blur", () => addEventListener("focus", () => close(), { once: true }), { once: true });
+}
+</script>
+<script>
+// the season's look, by the visitor's own date (month * 100 + day, both ends included); ?theme= picks one
+const themes = {
+    normal: { lines: [
+        "Bring snacks!", "No spoilers!", "Spoilers, delivered in sync!", "Press play together!", "Same scene, same time!",
+        "Waiting on that one friend!", "One more episode!", "Binge in formation!", "Pause for snacks!", "Gasp at the same time!",
+        "Popcorn ready?", "Shh, it's starting!", "Nobody's ahead, nobody's behind!", "Bathroom breaks, synced!", "No accounts needed!",
+        "Bring your own debrid!", "Couch not included!", "Cliffhanger alert!", "Binge responsibly!", "No more 3, 2, 1, play!"] },
+    winter: { from: 1201, to: 106, lines: [
+        "Snow included!", "Bring a blanket!", "Hot cocoa required!", "Now with icicles!", "Cozy mode on!", "Mind the icicles!",
+        "Pause for snacks!", "Popcorn weather!", "Let it snow!", "Snowed in, synced up!", "Blanket fort, now hosting!",
+        "Extra marshmallows!", "Fuzzy socks on!", "Chill, you're in sync!", "Frosty and in sync!", "Warm inside!", "One more episode!",
+        "Who brought the cookies?", "Cocoa break for everyone!", "Synced to the snowflake!", "Debrid stays by the fire!",
+        "Best under a blanket!", "Brr!", "Frozen together!"] },
+    halloween: { from: 1024, to: 1031, lines: [
+        "Trick or stream!", "Scream in sync!", "Jump scares, perfectly timed!", "Nobody screams early!", "The host went ghost!",
+        "Waiting on that one zombie!", "Hide behind the pause button!", "Boo! Everyone jumped at once!", "Candy break for everyone!",
+        "Lights off, sync on!", "Zombies catch up too!", "Undead, but in sync!", "Nobody watches alone!", "Dare you to pause!",
+        "Bring a pillow to hide behind!", "Spooky season!", "Don't open the door!", "Pumpkin spice and sync!", "Fangs for watching!"] },
+    april: { from: 401, to: 401, lines: [
+        "Now 0.75 s ahead of everyone!", "Sync is a social construct!", "Everyone's in sync except you!", "Latency included free!",
+        "Spoilers now arrive early!", "Host privileges revoked!", "Pause button sold separately!", "Introducing: async watching!",
+        "Your friend is still loading!", "Buffering for dramatic effect!", "Press play twice to be sure!", "Powered by carrier pigeon!",
+        "Synced, give or take a week!", "Out of sync, on purpose!", "Comic Sans is a feature!", "Who designed this?"] },
+};
+const today = new Date(), md = (today.getMonth() + 1) * 100 + today.getDate();
+const forced = new URLSearchParams(location.search).get("theme");
+const season = (t) => t.from <= t.to ? md >= t.from && md <= t.to : md >= t.from || md <= t.to;
+const theme = Object.hasOwn(themes, forced) ? forced : Object.keys(themes).find((k) => themes[k].from && season(themes[k])) || "normal";
+const lines = themes[theme].lines;
+document.documentElement.classList.add(theme);
+document.getElementById("splash").textContent = lines[Math.random() * lines.length | 0];
+const splash = document.querySelector(".splash"), logo = document.querySelector(".logo");
+const main = document.querySelector("main"), ceiling = theme === "winter" ? 66 : 10;
+function placeSplash() {
+    main.style.paddingTop = "";
+    if (theme === "april") {
+        // under the logo, tipping down: the wrong way round
+        const a = 10 * Math.PI / 180;
+        splash.style.transform = `translate(${32 - splash.offsetWidth * Math.cos(a) / 2}px, 82px) rotate(${a}rad)`;
+        return;
+    }
+    // left of the logo, clear of its glow: shrink first; then from the screen edge, steeper; move the page down only as a last resort
+    const kmin = Math.min(1, 12 / parseFloat(getComputedStyle(splash).fontSize)), d14 = 14 * Math.PI / 180;
+    for (let i = 0; ; i++) {
+        const w = splash.offsetWidth, h = splash.offsetHeight, box = logo.getBoundingClientRect(), left = box.left;
+        let a = d14, k = Math.min(1, (left - 46) / (w * Math.cos(a))), x, y;
+        if (k >= kmin) { x = -30 - w * k * Math.cos(a); y = -6 + w * k * Math.sin(a); }
+        else {
+            a = Math.min(35 * Math.PI / 180, Math.max(a, Math.atan(48 / Math.max(1, left - 40))));
+            x = 16 - left; y = 24;
+            const need = w * Math.sin(a) + h * Math.cos(a) - y, room = box.top + scrollY - ceiling;
+            k = i ? kmin : Math.max(kmin, Math.min(1, room / need));
+            const short = need * k - room;
+            if (short > .5 && i < 3) { main.style.paddingTop = parseFloat(getComputedStyle(main).paddingTop) + short + "px"; continue; }
+        }
+        splash.style.transform = `translate(${x}px, ${y - h}px) rotate(${-a}rad) scale(${k})`;
+        return;
+    }
+}
+placeSplash();
+addEventListener("resize", placeSplash);
+// ?pulse=off holds the splash still
+if (new URLSearchParams(location.search).get("pulse") === "off") document.documentElement.classList.add("still");
+// the tab icon follows the theme's logo
+if (theme !== "normal") {
+    const live = document.querySelector(".mark"), icon = live.cloneNode(true), parts = live.querySelectorAll("*");
+    icon.querySelectorAll("*").forEach((el, i) => { const c = getComputedStyle(parts[i]); for (const k of ["display", "fill", "stroke", "stroke-opacity", "rx", "transform"]) el.style.setProperty(k, c.getPropertyValue(k)); });
+    icon.setAttribute("xmlns", "http://www.w3.org/2000/svg"); icon.removeAttribute("class");
+    if (theme === "april") icon.setAttribute("transform", "scale(-1 1)");
+    document.querySelector("link[rel=icon]").href = "data:image/svg+xml," + encodeURIComponent(icon.outerHTML);
+}
+// drifting dots behind the page: snow falls, embers rise
+function particles(n, color, rise) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.className = "fx"; document.body.prepend(c);
+    let w, h, d;
+    const size = () => { d = devicePixelRatio || 1; w = c.width = innerWidth * d; h = c.height = innerHeight * d; };
+    size(); addEventListener("resize", size);
+    const dots = Array.from({ length: Math.min(n, innerWidth / 7 | 0) }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() * .8 + .2, p: Math.random() * 6.3 }));
+    let last = 0;
+    function tick(t) {
+        const dt = Math.min(50, t - (last || t)) / 16.7; last = t;
+        g.clearRect(0, 0, w, h); g.fillStyle = color;
+        if (rise) { g.shadowColor = color; g.shadowBlur = 8 * d; }
+        for (const f of dots) {
+            f.y += (rise ? -.5 : 1) * f.z * .0009 * dt; f.p += .012 * dt;
+            if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+            if (f.y < -.02) { f.y = 1.02; f.x = Math.random(); }
+            g.globalAlpha = (.2 + f.z * .65) * (rise ? .55 + .45 * Math.sin(f.p * 4) : 1);
+            g.beginPath(); g.arc((f.x + Math.sin(f.p) * .012 * f.z) * w, f.y * h, f.z * (rise ? 2.2 : 2.4) * d, 0, 6.3); g.fill();
+        }
+        requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+}
+if (theme === "winter") {
+    // string of lights hung in swags, bulbs along each curve; rebuilt when the width (or zoom) changes the swag count
+    const el = document.createElement("div"), per = 3, sag = 24, top = 3;
+    const cols = ["#ffd36b", "#ff7a7a", "#6ff0a0", "#8cc8ff", "#d6b4ff"];
+    el.className = "lights";
+    document.body.prepend(el);
+    let built = 0;
+    const hang = () => {
+        const swags = Math.max(3, Math.min(8, innerWidth / 220 | 0));
+        if (swags === built) return;
+        built = swags;
+        let path = `M0 ${top}`, bulbs = "", k = 0;
+        for (let s = 0; s < swags; s++) {
+            const x0 = s / swags * 100, x1 = (s + 1) / swags * 100;
+            path += ` Q${(x0 + x1) / 2} ${top + 2 * sag} ${x1} ${top}`;
+            for (let j = 1; j <= per; j++, k++) {
+                const t = j / (per + 1), c = cols[k % cols.length];
+                bulbs += `<i style="--c:${c};left:${x0 + (x1 - x0) * t}%;top:${top + 4 * sag * t * (1 - t)}px;animation-delay:-${(k * .83) % 3}s"></i>`;
+            }
+        }
+        el.innerHTML = `<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="${path}" stroke="#34466a" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>` + bulbs;
+    };
+    hang();
+    addEventListener("resize", hang);
+    particles(110, "#fff");
+}
+if (theme === "april") {
+    // a ghost of the splash, a beat behind; a ransom-note heading
+    const ghost = splash.firstElementChild.cloneNode(true);
+    ghost.removeAttribute("id"); ghost.className = "ghost"; splash.append(ghost);
+    const title = document.getElementById("title");
+    title.innerHTML = [...title.textContent].map((c) => c === " " ? " " : `<span style="display:inline-block;transform:rotate(${(Math.random() * 14 - 7).toFixed(1)}deg) translateY(${(Math.random() * 6 - 3).toFixed(1)}px)">${c}</span>`).join("");
+    placeSplash();
+}
+if (theme === "halloween") {
+    // a spider on its thread, in front of the moon
+    const sp = document.createElement("div");
+    sp.className = "spider";
+    sp.innerHTML = '<svg viewBox="0 0 40 34" fill="none" stroke="#0b0610" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15 9 9 3 12M15 17 6 16 1 21M16 19 8 24 5 31M17 21 12 27 11 33M25 15 31 9 37 12M25 17 34 16 39 21M24 19 32 24 35 31M23 21 28 27 29 33"/><ellipse cx="20" cy="19" rx="6.5" ry="7.5" fill="#0b0610"/><circle cx="20" cy="10" r="4.5" fill="#0b0610"/><circle cx="18.4" cy="9.6" r="1" fill="#ff8a2a" stroke="none"/><circle cx="21.6" cy="9.6" r="1" fill="#ff8a2a" stroke="none"/></svg>';
+    document.body.prepend(sp);
+    particles(40, "#ffa24a", true);
 }
 </script>
 </body>
