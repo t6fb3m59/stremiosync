@@ -6,6 +6,6 @@ The home page of [StremioSync](https://github.com/t6fb3m59/stremiosync-plugin), 
 
 **The invite never leaves your device.** Browsers don't send the part after `#` to any server, so GitHub only sees that someone opened the page. The page loads nothing else and has no analytics: it is just the one HTML file [index.html](index.html).
 
-**Other files.** `og.png` is the picture chat apps show when the page or an invite is pasted; the page itself never loads it. `f489683b1d5e2249602ee162f58bbe47.txt` is the page's [IndexNow](https://www.indexnow.org) key, which lets it ask search engines to crawl the page.
+`og.png` is the picture chat apps show when the page or an invite is pasted; the page itself never loads it.
 
 Needs [Stremio Enhanced](https://github.com/REVENGE977/stremio-enhanced) with the [StremioSync plugin](https://github.com/t6fb3m59/stremiosync-plugin).
